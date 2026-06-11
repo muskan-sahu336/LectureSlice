@@ -76,7 +76,8 @@ def extract_video_id(url: str):
 def fetch_transcript(video_id: str):
     try:
         return YouTubeTranscriptApi.get_transcript(video_id)
-    except (TranscriptsDisabled, NoTranscriptFound):
+    except Exception as e:
+        st.error(f"Transcript Error: {e}")
         return None
 
 
